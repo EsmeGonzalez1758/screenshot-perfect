@@ -6,7 +6,7 @@ import tienda from "@/assets/proyectos/tienda.png.asset.json";
 import biblioteca from "@/assets/proyectos/biblioteca.png.asset.json";
 import axolote from "@/assets/proyectos/axolote.png.asset.json";
 import google from "@/assets/proyectos/google.png.asset.json";
-import perfil from "@/assets/perfil.png.asset.json";
+import perfil from "@/assets/perfil-sin-fondo.png.asset.json";
 import cv from "@/assets/cv-esmeralda.pdf.asset.json";
 
 export const profile = {
