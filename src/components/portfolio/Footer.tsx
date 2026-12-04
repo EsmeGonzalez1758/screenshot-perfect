@@ -23,6 +23,13 @@ export function Footer() {
       </div>
       <hr className="my-6 border-border" />
       <p className="text-center text-sm text-muted-foreground">© {new Date().getFullYear()} {profile.name}. Todos los derechos reservados.</p>
+      {isFilled(contact.email) && (
+        <p className="mt-2 text-center">
+          <a href={`mailto:${contact.email}`} className="text-sm text-muted-foreground transition-colors hover:text-primary">
+            {contact.email}
+          </a>
+        </p>
+      )}
     </footer>
   );
 }

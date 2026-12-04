@@ -177,7 +177,7 @@ export const projects: Project[] = [
 
 // Enlaces vacíos o con marcador se ocultan en el pie de página.
 export const contact = {
-  email: "[TU CORREO]",
+  email: "esmetesch@gmail.com",
   linkedin: "https://www.linkedin.com/in/esmeraldai-arrieta-g",
   github: "https://github.com/EsmeGonzalez1758",
   location: "Chimalhuacán, Estado de México",
