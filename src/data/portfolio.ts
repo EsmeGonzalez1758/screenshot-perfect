@@ -7,6 +7,7 @@ import biblioteca from "@/assets/proyectos/biblioteca.png.asset.json";
 import axolote from "@/assets/proyectos/axolote.png.asset.json";
 import google from "@/assets/proyectos/google.png.asset.json";
 import perfil from "@/assets/perfil.png.asset.json";
+import cv from "@/assets/cv-esmeralda.pdf.asset.json";
 
 export const profile = {
   name: "Esmeralda Imelda Arrieta Gonzalez",
@@ -18,8 +19,7 @@ export const profile = {
   photo: perfil.url,
   primaryCta: "Ver mis proyectos",
   secondaryCta: "Contactarme",
-  // Pendiente: CV.pdf no venía en el ZIP. El botón se oculta mientras esté vacío.
-  cvUrl: "" as string,
+  cvUrl: cv.url,
 };
 
 export const education = [
