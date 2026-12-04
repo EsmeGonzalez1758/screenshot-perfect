@@ -1,23 +1,45 @@
+import { useCallback, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Intro } from "@/components/portfolio/Intro";
+import { Navbar } from "@/components/portfolio/Navbar";
+import { Particles } from "@/components/portfolio/Particles";
+import { Hero } from "@/components/portfolio/Hero";
+import { About } from "@/components/portfolio/About";
+import { TechMarquee } from "@/components/portfolio/TechMarquee";
+import { Projects } from "@/components/portfolio/Projects";
+import { Contact } from "@/components/portfolio/Contact";
+import { Footer } from "@/components/portfolio/Footer";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Portafolio | Ingeniera en Sistemas Computacionales" },
+      { name: "description", content: "Perfil, formación, experiencia, tecnologías y proyectos de desarrollo web y análisis de datos." },
+      { property: "og:title", content: "Portafolio | Ingeniera en Sistemas Computacionales" },
+      { property: "og:description", content: "Perfil, formación, experiencia, tecnologías y proyectos de desarrollo web y análisis de datos." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [introDone, setIntroDone] = useState(false);
+  const done = useCallback(() => setIntroDone(true), []);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {!introDone && <Intro onDone={done} />}
+      <Particles />
+      <Navbar />
+      <main className="relative isolate">
+        <Hero />
+        <About />
+        <TechMarquee />
+        <Projects />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

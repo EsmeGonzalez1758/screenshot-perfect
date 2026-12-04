@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio
+- All portfolio content lives in src/data/portfolio.ts; components in src/components/portfolio only render it — keeps data swappable for a future backend/admin.
+- Bracketed values like "[TU CORREO]" are user placeholders; isFilled() hides links that still hold one.
