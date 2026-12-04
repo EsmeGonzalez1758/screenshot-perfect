@@ -6,15 +6,16 @@ import tienda from "@/assets/proyectos/tienda.png.asset.json";
 import biblioteca from "@/assets/proyectos/biblioteca.png.asset.json";
 import axolote from "@/assets/proyectos/axolote.png.asset.json";
 import google from "@/assets/proyectos/google.png.asset.json";
+import perfil from "@/assets/perfil.png.asset.json";
 
 export const profile = {
-  name: "[TU NOMBRE]",
+  name: "Esmeralda Imelda Arrieta Gonzalez",
   initials: "ES",
   title: "Ingeniera en Sistemas Computacionales",
   intro:
     "Soy ingeniera en Sistemas Computacionales apasionada por crear soluciones digitales que combinan diseño y funcionalidad. Me gusta desarrollar páginas web y aplicaciones móviles, así como diseñar y gestionar bases de datos.",
-  // Pendiente: perfil.jpg no venía en el ZIP. Pon aquí la URL de la foto cuando la tengas.
-  photo: "" as string,
+  // Retrato profesional subido por ti.
+  photo: perfil.url,
   primaryCta: "Ver mis proyectos",
   secondaryCta: "Contactarme",
   // Pendiente: CV.pdf no venía en el ZIP. El botón se oculta mientras esté vacío.
@@ -25,7 +26,7 @@ export const education = [
   {
     type: "Carrera",
     name: "Ingeniería en Sistemas Computacionales",
-    institution: "[NOMBRE DE LA INSTITUCIÓN]",
+    institution: "Tecnológico de Estudios Superiores de Chimalhuacán",
     period: "2020 - 2026",
     description:
       "Cursos destacados: Análisis de Datos, Bases de Datos, Desarrollo Web. Tesina: desarrollé, en equipo de dos personas, AMEKU, una aplicación móvil educativa para la materia de Arquitectura de Computadoras, con Android Studio y diseño de interfaz en Figma.",
@@ -177,9 +178,9 @@ export const projects: Project[] = [
 // Enlaces vacíos o con marcador se ocultan en el pie de página.
 export const contact = {
   email: "[TU CORREO]",
-  linkedin: "[ENLACE DE LINKEDIN]",
-  github: "[ENLACE DE GITHUB]",
-  location: "[DIRECCION]",
+  linkedin: "https://www.linkedin.com/in/esmeraldai-arrieta-g",
+  github: "https://github.com/EsmeGonzalez1758",
+  location: "Chimalhuacán, Estado de México",
   availability:
     "Disponible para incorporarme como analista de datos o desarrolladora web. Abierta a oportunidades de tiempo completo, con disposición para trabajar de forma presencial, remota o híbrida.",
 };

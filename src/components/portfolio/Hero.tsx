@@ -41,7 +41,7 @@ function HeroVisual() {
       {/* foto */}
       <div className="absolute inset-[20%] overflow-hidden rounded-full border-2 border-primary/60 bg-card shadow-[var(--shadow-glow)]">
         {profile.photo ? (
-          <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" fetchPriority="high" />
+          <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover object-top" fetchPriority="high" />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted-foreground">
             <UserRound className="h-16 w-16" />
