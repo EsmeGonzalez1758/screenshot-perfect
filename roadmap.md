@@ -7,7 +7,8 @@
 - [x] Preparar la exportación estática: fotos y CV dentro del proyecto, `PAGES_BUILD=1`, ruta base configurable, `404.html` y `.nojekyll`.
 - [ ] Conectar Git sync con GitHub y activar Pages (Settings → Pages → Source: GitHub Actions) en el repositorio real; ajustar `VITE_BASE_PATH` al nombre del repositorio.
 - [ ] Explicar y aplicar el esquema, la migración de datos existentes, los permisos y las políticas RLS.
-- [ ] Configurar acceso privado, sin registro público, con cierre de sesión y autorización verificada en Supabase. **Bloqueado:** no existe la cuenta `esmetesch@gmail.com` en Supabase Auth; falta la respuesta sobre datos del perfil de cuenta y crear la cuenta de forma segura.
+- [x] Confirmar que la cuenta administradora solo necesita acceso privado, sin perfil de cuenta adicional; el perfil público se administra por separado.
+- [ ] Configurar acceso privado, sin registro público, con cierre de sesión y autorización verificada en Supabase. **Bloqueado:** crear de forma segura la cuenta `esmetesch@gmail.com` en Supabase Auth.
 - [ ] Crear `/admin` con resumen y gestión de perfil, formación, experiencia, habilidades, tecnologías, proyectos y mensajes.
 - [ ] Conectar las secciones públicas a los datos administrados sin cambiar su diseño.
 - [ ] Activar y proteger el formulario de contacto, con validación y confirmación real.
