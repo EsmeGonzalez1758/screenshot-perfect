@@ -1,29 +1,75 @@
 import { Bell, Mail, MessageCircle, Send } from "lucide-react";
-import { contact, isFilled } from "@/data/portfolio";
+import { useRef, useState, type FormEvent } from "react";
+import { isFilled } from "@/data/portfolio";
+import { supabase } from "@/integrations/supabase/client";
+import { contactSchema, type ContactInput } from "@/lib/contact";
+import { usePortfolio } from "./PortfolioContext";
 import { Reveal, SectionTitle } from "./Reveal";
 
 export function Contact() {
+  const { contact } = usePortfolio();
+  const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string>>>({});
+  const [status, setStatus] = useState<{ kind: "idle" | "sending" | "ok" | "error"; text?: string }>({ kind: "idle" });
+  const requestId = useRef<string | null>(null);
+  const startedAt = useRef(Date.now());
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const parsed = contactSchema.safeParse(Object.fromEntries(["name", "email", "subject", "message"].map((k) => [k, String(fd.get(k) ?? "")])));
+    if (!parsed.success) {
+      const next: Partial<Record<keyof ContactInput, string>> = {};
+      for (const issue of parsed.error.issues) next[issue.path[0] as keyof ContactInput] ??= issue.message;
+      setErrors(next);
+      setStatus({ kind: "error", text: "Revisa los campos marcados." });
+      return;
+    }
+    setErrors({});
+    // Bots usually fill the hidden field or submit instantly.
+    if (String(fd.get("website") ?? "") || Date.now() - startedAt.current < 2500) {
+      setStatus({ kind: "error", text: "No se pudo enviar. Espera unos segundos e inténtalo de nuevo." });
+      return;
+    }
+    requestId.current ??= crypto.randomUUID();
+    setStatus({ kind: "sending" });
+    const { error } = await supabase.rpc("submit_contact", { p_request_id: requestId.current, p_name: parsed.data.name, p_email: parsed.data.email, p_subject: parsed.data.subject, p_message: parsed.data.message, p_website: "" });
+    if (error) {
+      setStatus({ kind: "error", text: error.message.includes("Espera") ? "Ya recibimos un mensaje reciente desde este correo. Espera un momento antes de enviar otro." : "No se pudo enviar tu mensaje. Inténtalo de nuevo más tarde." });
+      return;
+    }
+    requestId.current = null;
+    form.reset();
+    setStatus({ kind: "ok", text: "¡Gracias! Tu mensaje se envió correctamente." });
+  }
+
   return (
     <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
       <SectionTitle eyebrow="Hablemos" title="Contacto" />
       <div className="grid items-center gap-12 md:grid-cols-2">
         <Reveal><ContactVisual /></Reveal>
         <Reveal delay={120}>
-          {/* Formulario visual: se conectará al Backend en la siguiente etapa. */}
-          <form className="glass-card space-y-4 p-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="glass-card space-y-4 p-6" onSubmit={onSubmit} noValidate>
             <p className="text-sm text-muted-foreground">{contact.availability}</p>
             {isFilled(contact.location) && <p className="text-sm text-accent">{contact.location}</p>}
-            <Field id="name" label="Nombre" />
-            <Field id="email" label="Correo electrónico" type="email" />
-            <Field id="subject" label="Asunto" />
+            <Field id="name" label="Nombre" error={errors.name} />
+            <Field id="email" label="Correo electrónico" type="email" error={errors.email} />
+            <Field id="subject" label="Asunto" error={errors.subject} />
             <div>
               <label htmlFor="message" className="mb-1.5 block text-sm font-medium">Mensaje</label>
-              <textarea id="message" name="message" rows={5} className="w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm outline-hidden transition focus:border-primary focus:ring-2 focus:ring-primary/30" />
+              <textarea id="message" name="message" rows={5} maxLength={5000} aria-invalid={!!errors.message} className="w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm outline-hidden transition focus:border-primary focus:ring-2 focus:ring-primary/30" />
+              {errors.message && <p className="mt-1 text-xs text-destructive">{errors.message}</p>}
             </div>
-            <button type="submit" disabled title="El envío se activará en la siguiente etapa" className="btn-iris inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground disabled:cursor-not-allowed">
-              <Send className="h-4 w-4" /> Enviar
+            <div className="absolute -left-[9999px]" aria-hidden>
+              <label htmlFor="website">Sitio web</label>
+              <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+            </div>
+            <button type="submit" disabled={status.kind === "sending"} className="btn-iris inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground disabled:cursor-not-allowed">
+              <Send className="h-4 w-4" /> {status.kind === "sending" ? "Enviando…" : "Enviar"}
             </button>
-            <p className="text-center text-xs text-muted-foreground">El envío de mensajes se activará próximamente.</p>
+            {status.text && (
+              <p role="status" className={`text-center text-sm ${status.kind === "ok" ? "text-brand-cyan" : "text-destructive"}`}>{status.text}</p>
+            )}
           </form>
         </Reveal>
       </div>
@@ -31,11 +77,12 @@ export function Contact() {
   );
 }
 
-function Field({ id, label, type = "text" }: { id: string; label: string; type?: string }) {
+function Field({ id, label, type = "text", error }: { id: string; label: string; type?: string; error?: string | undefined }) {
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium">{label}</label>
-      <input id={id} name={id} type={type} className="w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm outline-hidden transition focus:border-primary focus:ring-2 focus:ring-primary/30" />
+      <input id={id} name={id} type={type} aria-invalid={!!error} className="w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm outline-hidden transition focus:border-primary focus:ring-2 focus:ring-primary/30" />
+      {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

@@ -1,9 +1,11 @@
 import { Mail } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
-import { contact, isFilled, profile } from "@/data/portfolio";
+import { isFilled } from "@/data/portfolio";
+import { usePortfolio } from "./PortfolioContext";
 
 export function Footer() {
+  const { contact, profile } = usePortfolio();
   const links = [
     isFilled(contact.linkedin) && { href: contact.linkedin, label: "LinkedIn", Icon: FaLinkedin },
     isFilled(contact.github) && { href: contact.github, label: "GitHub", Icon: SiGithub },

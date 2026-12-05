@@ -1,9 +1,10 @@
 import { ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
-import { projects } from "@/data/portfolio";
+import { usePortfolio } from "./PortfolioContext";
 import { Reveal, SectionTitle } from "./Reveal";
 
 export function Projects() {
+  const { projects } = usePortfolio();
   return (
     <section id="portfolio" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
       <SectionTitle eyebrow="Mi trabajo" title="Portafolio" />

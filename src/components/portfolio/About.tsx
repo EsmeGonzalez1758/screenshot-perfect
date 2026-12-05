@@ -1,10 +1,11 @@
 import { Briefcase, Code2, Database, GraduationCap, LineChart, Smartphone } from "lucide-react";
-import { contact, education, experience, interests, profile, skills } from "@/data/portfolio";
+import { usePortfolio } from "./PortfolioContext";
 import { Reveal, SectionTitle } from "./Reveal";
 
 const interestIcons = [Code2, Smartphone, Database, LineChart];
 
 export function About() {
+  const { contact, education, experience, interests, profile, skills } = usePortfolio();
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
       <SectionTitle eyebrow="Conóceme" title="Acerca de mí" />

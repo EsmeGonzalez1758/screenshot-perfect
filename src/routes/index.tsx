@@ -9,6 +9,7 @@ import { TechMarquee } from "@/components/portfolio/TechMarquee";
 import { Projects } from "@/components/portfolio/Projects";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
+import { PortfolioProvider } from "@/components/portfolio/PortfolioContext";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,7 +29,7 @@ function Index() {
   const [introDone, setIntroDone] = useState(false);
   const done = useCallback(() => setIntroDone(true), []);
   return (
-    <>
+    <PortfolioProvider>
       {!introDone && <Intro onDone={done} />}
       <Particles />
       <Navbar />
@@ -40,6 +41,6 @@ function Index() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </PortfolioProvider>
   );
 }

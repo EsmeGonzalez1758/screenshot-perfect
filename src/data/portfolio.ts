@@ -185,6 +185,9 @@ export const contact = {
     "Disponible para incorporarme como analista de datos o desarrolladora web. Abierta a oportunidades de tiempo completo, con disposición para trabajar de forma presencial, remota o híbrida.",
 };
 
+// Bundled files referenced from saved content as "asset:<key>".
+export const assetMap: Record<string, string> = { perfil, cv, huella, portafolio, tienda, biblioteca, axolote, google };
+
 export const isFilled = (v?: string) => !!v && !/^\[.*\]$/.test(v.trim());
 
 export const navLinks = [

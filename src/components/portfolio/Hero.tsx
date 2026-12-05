@@ -1,7 +1,8 @@
 import { Download, UserRound } from "lucide-react";
-import { profile } from "@/data/portfolio";
+import { usePortfolio } from "./PortfolioContext";
 
 export function Hero() {
+  const { profile } = usePortfolio();
   return (
     <section id="home" className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-12 px-5 pt-24 pb-16 md:grid-cols-2">
       <div className="reveal is-visible">
@@ -25,6 +26,7 @@ export function Hero() {
 }
 
 function HeroVisual() {
+  const { profile } = usePortfolio();
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[480px]" aria-hidden>
       <div className="absolute inset-[12%] rounded-full bg-primary/25 blur-3xl" />
