@@ -32,3 +32,8 @@ use the editor.
 ## Portfolio
 - All portfolio content lives in src/data/portfolio.ts; components in src/components/portfolio only render it — keeps data swappable for a future backend/admin.
 - Bracketed values like "[TU CORREO]" are user placeholders; isFilled() hides links that still hold one.
+
+## GitHub Pages export
+- The static export is gated by PAGES_BUILD=1 in vite.config.ts (base path from VITE_BASE_PATH, prerender enabled); a plain Lovable build must stay untouched because the preview depends on it.
+- The deployable folder is dist/client, and the workflow copies its index.html to 404.html so direct routes still resolve on Pages.
+- Portfolio media is imported from src/assets, never from a hosted asset URL, so the Pages build carries the bytes itself.

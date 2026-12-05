@@ -3,7 +3,9 @@
 - [x] Diagnosticar estructura, contenido, imágenes, rutas y formulario actuales.
 - [ ] Conectar el proyecto Supabase existente `Esme Dev / portafolio-profesional`. **Bloqueado:** requiere que la usuaria autorice la conexión en Settings → General → External Supabase.
 - [x] Confirmar `esmetesch@gmail.com` como correo de la única cuenta administradora.
-- [ ] Confirmar el destino de publicación. **Pendiente de respuesta.**
+- [x] Confirmar el destino de publicación: GitHub Pages, dentro de la carpeta del repositorio (`usuario.github.io/portafolio`).
+- [x] Preparar la exportación estática: fotos y CV dentro del proyecto, `PAGES_BUILD=1`, ruta base configurable, `404.html` y `.nojekyll`.
+- [ ] Conectar Git sync con GitHub y activar Pages (Settings → Pages → Source: GitHub Actions) en el repositorio real; ajustar `VITE_BASE_PATH` al nombre del repositorio.
 - [ ] Explicar y aplicar el esquema, la migración de datos existentes, los permisos y las políticas RLS.
 - [ ] Configurar acceso privado, sin registro público, con cierre de sesión y autorización verificada en el servidor.
 - [ ] Crear `/admin` con resumen y gestión de perfil, formación, experiencia, habilidades, tecnologías, proyectos y mensajes.

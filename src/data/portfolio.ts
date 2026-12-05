@@ -1,13 +1,13 @@
 // Contenido del portafolio (fuente: Plantilla_datos_portafolio.xlsx).
 // Los textos entre corchetes son marcadores para editar después.
-import huella from "@/assets/proyectos/huella.png.asset.json";
-import portafolio from "@/assets/proyectos/portafolio.png.asset.json";
-import tienda from "@/assets/proyectos/tienda.png.asset.json";
-import biblioteca from "@/assets/proyectos/biblioteca.png.asset.json";
-import axolote from "@/assets/proyectos/axolote.png.asset.json";
-import google from "@/assets/proyectos/google.png.asset.json";
-import perfil from "@/assets/perfil-sin-fondo.png.asset.json";
-import cv from "@/assets/cv-esmeralda.pdf.asset.json";
+import huella from "@/assets/proyectos/huella.jpg";
+import portafolio from "@/assets/proyectos/portafolio.jpg";
+import tienda from "@/assets/proyectos/tienda.jpg";
+import biblioteca from "@/assets/proyectos/biblioteca.jpg";
+import axolote from "@/assets/proyectos/axolote.jpg";
+import google from "@/assets/proyectos/google.jpg";
+import perfil from "@/assets/perfil-sin-fondo.webp";
+import cv from "@/assets/CV-Esmeralda-Arrieta.pdf";
 
 export const profile = {
   name: "Esmeralda Imelda Arrieta Gonzalez",
@@ -16,10 +16,10 @@ export const profile = {
   intro:
     "Soy ingeniera en Sistemas Computacionales apasionada por crear soluciones digitales que combinan diseño y funcionalidad. Me gusta desarrollar páginas web y aplicaciones móviles, así como diseñar y gestionar bases de datos.",
   // Retrato profesional subido por ti.
-  photo: perfil.url,
+  photo: perfil,
   primaryCta: "Ver mis proyectos",
   secondaryCta: "Contactarme",
-  cvUrl: cv.url,
+  cvUrl: cv,
 };
 
 export const education = [
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     name: "Huella digital",
     description: "Página web educativa que busca concientizar sobre qué es la huella digital, cómo se genera y cómo proteger la información personal en internet.",
     tech: ["HTML", "JavaScript", "CSS"],
-    image: huella.url,
+    image: huella,
     github: "https://github.com/EsmeGonzalez1758/Digital-Fingerprint.git",
     demo: "https://esmegonzalez1758.github.io/Digital-Fingerprint/",
   },
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     name: "Portafolio profesional (2023)",
     description: "Sitio web personal donde presento mis proyectos, habilidades y formación, con un diseño responsivo y una navegación clara.",
     tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
-    image: portafolio.url,
+    image: portafolio,
     github: "https://github.com/EsmeGonzalez1758/PortafolioTCPRO-Proyecto_Final.git",
     demo: "http://esmegonzalez1758.github.io/PortafolioTCPRO-Proyecto_Final/",
   },
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     name: "MercArt, plataforma de e-commerce",
     description: "Tienda en línea SPA creada con React en un equipo de 10 personas de DEV.F, con autenticación, catálogo de productos y formularios validados.",
     tech: ["React 18", "React Router DOM", "React Hook Form", "Zod", "Lucide React", "React Icons", "CSS3"],
-    image: tienda.url,
+    image: tienda,
     github: "https://github.com/WebDesignC/DevShop_Frontend.git",
     demo: "https://dev-shop-frontend-ten.vercel.app/",
   },
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     name: "Seguimiento de Libros",
     description: "Aplicación web interactiva para iniciar sesión y escribir comentarios sobre libros, con fecha y hora, trabajando la manipulación dinámica del DOM.",
     tech: ["HTML", "CSS", "JavaScript"],
-    image: biblioteca.url,
+    image: biblioteca,
     github: "https://github.com/EsmeGonzalez1758/ProyectoFinalModulo03.git",
     demo: "https://esmegonzalez1758.github.io/ProyectoFinalModulo03/",
   },
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     name: "Axolotls",
     description: "Sitio web educativo inspirado en el ajolote que promueve la conciencia sobre la importancia de conservar su hábitat natural.",
     tech: ["HTML", "CSS"],
-    image: axolote.url,
+    image: axolote,
     github: "https://github.com/EsmeGonzalez1758/Axolotes.git",
     demo: "https://axoloteslindos.netlify.app/",
   },
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     name: "Google Clone",
     description: "Réplica de la página de inicio de Google con fines educativos para practicar maquetación y diseño de interfaces. Proyecto del programa Tecnolochicas.",
     tech: ["HTML", "CSS"],
-    image: google.url,
+    image: google,
     github: "https://github.com/EsmeGonzalez1758/Clon-de-Google.git",
     demo: "https://googlefine.netlify.app/",
   },

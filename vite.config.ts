@@ -9,10 +9,23 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages builds (PAGES_BUILD=1) export the site as plain static files:
+// the deployable folder is dist/client (index.html + assets), and every route
+// is rendered into that index.html at build time.
+// Lovable's own build pins its prerender shape, so it keeps ignoring everything
+// below and the preview is unaffected.
+const pagesBuild = process.env["PAGES_BUILD"] === "1";
+const basePath = process.env["VITE_BASE_PATH"] || "/";
+
 export default defineConfig({
+  vite: {
+    // The key stays out of Lovable's own build so nothing there is overridden.
+    ...(pagesBuild ? { base: basePath } : {}),
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(pagesBuild ? { prerender: { enabled: true } } : {}),
   },
 });
