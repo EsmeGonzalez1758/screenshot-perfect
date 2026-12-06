@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { contactSchema, type ContactInput } from "@/lib/contact";
 import { usePortfolio } from "./PortfolioContext";
 import { Reveal, SectionTitle } from "./Reveal";
+import { Button } from "@/components/ui/button";
 
 export function Contact() {
   const { contact } = usePortfolio();
@@ -33,7 +34,13 @@ export function Contact() {
     }
     requestId.current ??= crypto.randomUUID();
     setStatus({ kind: "sending" });
-    const { error } = await supabase.rpc("submit_contact", { p_request_id: requestId.current, p_name: parsed.data.name, p_email: parsed.data.email, p_subject: parsed.data.subject, p_message: parsed.data.message, p_website: "" });
+    let error: { message: string } | null;
+    try {
+      const result = await supabase.rpc("submit_contact", { p_request_id: requestId.current, p_name: parsed.data.name, p_email: parsed.data.email, p_subject: parsed.data.subject, p_message: parsed.data.message, p_website: "" });
+      error = result.error;
+    } catch {
+      error = { message: "No se pudo conectar" };
+    }
     if (error) {
       setStatus({ kind: "error", text: error.message.includes("Espera") ? "Ya recibimos un mensaje reciente desde este correo. Espera un momento antes de enviar otro." : "No se pudo enviar tu mensaje. Inténtalo de nuevo más tarde." });
       return;
@@ -49,7 +56,7 @@ export function Contact() {
       <div className="grid items-center gap-12 md:grid-cols-2">
         <Reveal><ContactVisual /></Reveal>
         <Reveal delay={120}>
-          <form className="glass-card space-y-4 p-6" onSubmit={onSubmit} noValidate>
+          <form className="glass-card relative space-y-4 p-6" onSubmit={onSubmit} noValidate>
             <p className="text-sm text-muted-foreground">{contact.availability}</p>
             {isFilled(contact.location) && <p className="text-sm text-accent">{contact.location}</p>}
             <Field id="name" label="Nombre" error={errors.name} />
@@ -64,9 +71,9 @@ export function Contact() {
               <label htmlFor="website">Sitio web</label>
               <input id="website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
-            <button type="submit" disabled={status.kind === "sending"} className="btn-iris inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground disabled:cursor-not-allowed">
+            <Button type="submit" disabled={status.kind === "sending"} className="btn-iris inline-flex h-auto w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground disabled:cursor-not-allowed">
               <Send className="h-4 w-4" /> {status.kind === "sending" ? "Enviando…" : "Enviar"}
-            </button>
+            </Button>
             {status.text && (
               <p role="status" className={`text-center text-sm ${status.kind === "ok" ? "text-brand-cyan" : "text-destructive"}`}>{status.text}</p>
             )}

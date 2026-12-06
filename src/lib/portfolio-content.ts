@@ -87,15 +87,21 @@ export function buildContent(rows: ContentRow[], signed: Record<string, string> 
 
 export async function signFiles(paths: string[]) {
   if (!paths.length) return {};
-  const { data } = await supabase.storage.from(MEDIA_BUCKET).createSignedUrls(paths, 60 * 60 * 24);
+  const { data, error } = await supabase.storage.from(MEDIA_BUCKET).createSignedUrls(paths, 300);
+  if (error || data?.some((item) => item.error)) throw new Error("No se pudieron cargar los archivos.");
   const out: Record<string, string> = {};
   for (const item of data ?? []) if (item.path && item.signedUrl) out[item.path] = item.signedUrl;
   return out;
 }
 
 export async function fetchPublicContent(): Promise<PortfolioContent> {
-  const { data, error } = await supabase.from("portfolio_content").select("id,section,data,sort_order,published").eq("published", true).order("sort_order");
-  if (error) throw new Error("No se pudo cargar el contenido");
-  const rows = (data ?? []) as ContentRow[];
+  const rows: ContentRow[] = [];
+  // Read bounded pages rather than silently losing content at the Data API's 1000-row limit.
+  for (let offset = 0; ; offset += 200) {
+    const { data, error } = await supabase.from("portfolio_content").select("id,section,data,sort_order,published").eq("published", true).order("sort_order").order("id").range(offset, offset + 199);
+    if (error) throw new Error("No se pudo cargar el contenido");
+    rows.push(...(data ?? []) as ContentRow[]);
+    if (!data || data.length < 200) break;
+  }
   return buildContent(rows, await signFiles(fileRefs(rows)));
 }

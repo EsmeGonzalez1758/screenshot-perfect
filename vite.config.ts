@@ -26,6 +26,7 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    ...(pagesBuild ? { prerender: { enabled: true } } : {}),
+    // The private gate never participates in prerendering; Pages' 404 fallback handles /admin.
+    ...(pagesBuild ? { pages: [{ path: "/" }, { path: "/auth" }], prerender: { enabled: true, autoStaticPathsDiscovery: false } } : {}),
   },
 });
