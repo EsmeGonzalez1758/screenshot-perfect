@@ -27,6 +27,14 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
     // The private gate never participates in prerendering; Pages' 404 fallback handles /admin.
-    ...(pagesBuild ? { pages: [{ path: "/" }, { path: "/auth" }], prerender: { enabled: true, autoStaticPathsDiscovery: false } } : {}),
+    ...(pagesBuild ? { pages: [{ path: "/" }, { path: "/auth" }], prerender: {
+            enabled: true,
+            autoStaticPathsDiscovery: false,
+            // Only the listed pages are rendered: following links would fetch the CV
+            // PDF and other files as if they were pages.
+            crawlLinks: false,
+            filter: ({ path }: { path: string }) => !/\.[a-z0-9]+$/i.test(path),
+          },
+        } : {}),
   },
 });

@@ -22,7 +22,7 @@ jobs:
       # GitHub Pages serves a repository under /nombre-del-repositorio/.
       # Cambia este valor por el nombre real de tu repositorio (o "/" si el
       # repositorio se llama usuario.github.io).
-      VITE_BASE_PATH: "/portafolio/"
+      VITE_BASE_PATH: "/screenshot-perfect/"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -30,12 +30,14 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - run: bun run build
+      - name: Comprobar la carpeta publicada
+        run: test -f .output/public/index.html
       - name: Copia de seguridad para rutas directas
-        run: cp dist/client/index.html dist/client/404.html
+        run: cp .output/public/index.html .output/public/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: .output/public
 
   deploy:
     needs: build

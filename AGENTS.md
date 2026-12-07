@@ -35,5 +35,5 @@ use the editor.
 
 ## GitHub Pages export
 - The static export is gated by PAGES_BUILD=1 in vite.config.ts (base path from VITE_BASE_PATH, prerender enabled); a plain Lovable build must stay untouched because the preview depends on it.
-- The deployable folder is dist/client, and the workflow copies its index.html to 404.html so direct routes still resolve on Pages.
+- The deployable folder is .output/public, and the workflow copies its index.html to 404.html so direct routes still resolve on Pages.
 - Portfolio media is imported from src/assets, never from a hosted asset URL, so the Pages build carries the bytes itself.

@@ -37,7 +37,7 @@ Antes del primer despliegue:
    `usuario.github.io`, usa `/`.
 3. Haz push a `main`.
 
-La carpeta que se publica es `dist/client`: su `index.html` ya sale renderizado
+La carpeta que se publica es `.output/public`: su `index.html` ya sale renderizado
 con el contenido, y las fotos y el CV viajan dentro del repositorio
 (`src/assets/`), así que el sitio no depende de ningún servicio externo.
 
