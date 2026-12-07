@@ -22,7 +22,7 @@ jobs:
       # GitHub Pages serves a repository under /nombre-del-repositorio/.
       # Cambia este valor por el nombre real de tu repositorio (o "/" si el
       # repositorio se llama usuario.github.io).
-      VITE_BASE_PATH: "/screenshot-perfect/"
+      VITE_BASE_PATH: "/portafolio-profesional/"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
