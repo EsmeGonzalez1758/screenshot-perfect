@@ -1,50 +1,79 @@
-# Screenshot Perfect
 
-Implement exactly the screenshot and nothing else
+# 💻 Portafolio Profesional | Esmeralda
 
-This project was built with [Lovable](https://lovable.dev).
+¡Hola! Soy Esmeralda, egresada de Ingeniería en Sistemas Computacionales. Me interesa el desarrollo de software, la tecnología y la creación de soluciones digitales.
 
-## Build with Lovable
+Este repositorio contiene el código fuente de mi portafolio profesional, un sitio web creado para presentar mi perfil, formación académica, experiencia, habilidades y proyectos.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6f7dd5c7-fecf-4936-9982-08728d4da9db).
+## 🌐 Demo en vivo
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Visita mi portafolio:
 
-## Development
+**[Ver Portafolio Profesional](https://esmegonzalez1758.github.io/portafolio-profesional/)**
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## ✨ Secciones del portafolio
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+- **Inicio:** presentación y perfil profesional.
+- **Sobre mí:** información personal y trayectoria.
+- **Formación académica:** estudios universitarios y cursos complementarios.
+- **Experiencia:** actividades y experiencias profesionales.
+- **Habilidades:** conocimientos y tecnologías.
+- **Proyectos:** muestra de seis proyectos desarrollados.
+- **Contacto:** espacio para establecer comunicación.
+
+## 🚀 Proyectos destacados
+
+- Huella Digital
+- Portafolio Profesional
+- MercArt
+- Seguimiento de Libros
+- Axolotls
+- Google Clone
+
+## 🛠️ Tecnologías y herramientas
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="45" alt="HTML5"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="45" alt="CSS3"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="45" alt="JavaScript"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="45" alt="Git"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="45" alt="GitHub"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" width="45" alt="Supabase"/>
+</p>
+
+<p align="center">
+  <strong>HTML5 · CSS3 · JavaScript · Git · GitHub · Supabase · Lovable · GitHub Pages</strong>
+</p>
+
+## 🎨 Diseño
+
+El portafolio cuenta con una estética tecnológica y moderna, una paleta de colores azules, fondos oscuros, elementos visuales animados y un diseño adaptable a diferentes dispositivos.
+
+## ⚙️ Publicación
+
+El sitio está publicado mediante **GitHub Pages** y utiliza GitHub Actions para automatizar su compilación y despliegue.
+
+## 📂 Desarrollo local
+
+Para ejecutar el proyecto localmente se necesita Node.js y npm.
+
+```bash
+git clone https://github.com/EsmeGonzalez1758/portafolio-profesional.git
+cd portafolio-profesional
+npm install
 npm run dev
 ```
 
-## Publicar en GitHub Pages
+## 👩‍💻 Autora
 
-El sitio se exporta como archivos estáticos y se publica con GitHub Actions
-(`.github/workflows/deploy-pages.yml`), que corre solo al hacer push a `main`
-o desde **Actions → Publicar en GitHub Pages → Run workflow**.
+**Esmeralda**
 
-Antes del primer despliegue:
+Ingeniería en Sistemas Computacionales.
 
-1. En GitHub, abre **Settings → Pages** y elige **Source: GitHub Actions**.
-2. En `.github/workflows/deploy-pages.yml`, cambia `VITE_BASE_PATH` por el nombre
-   real de tu repositorio: `/nombre-del-repo/`. Si el repositorio se llama
-   `usuario.github.io`, usa `/`.
-3. Haz push a `main`.
+- GitHub: [@EsmeGonzalez1758](https://github.com/EsmeGonzalez1758)
+- Portafolio: [Visitar sitio web](https://esmegonzalez1758.github.io/portafolio-profesional/)
 
-La carpeta que se publica es `.output/public`: su `index.html` ya sale renderizado
-con el contenido, y las fotos y el CV viajan dentro del repositorio
-(`src/assets/`), así que el sitio no depende de ningún servicio externo.
+---
 
-Para generarla en tu computadora:
+✨ *Este proyecto representa mi trayectoria, aprendizaje y crecimiento en el área de tecnología y desarrollo de software.*
 
-```sh
-PAGES_BUILD=1 VITE_BASE_PATH=/nombre-del-repo/ bun run build
-```
-
-Sin esas variables el proyecto se construye como siempre dentro de Lovable.
